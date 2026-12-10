@@ -26,9 +26,54 @@ The CLI writes the source into `components/ui/`, `components/blocks/` and the ot
 
 You can also copy files straight from this repo. Each one needs `motion`, `lucide-react`, `clsx` and `tailwind-merge`, plus `lib/utils.ts` and `app/geturui.css`.
 
-## Use with AI coding agents
+## MCP server for AI coding agents
 
-GetUrUI has an MCP server and an [llms.txt](https://geturui.com/llms.txt), so Cursor, Claude Code and other agents can search the catalog and install components for you. See [For coding agents](https://geturui.com/docs/agents).
+[![mcptry](https://mcptry.com/badge/com.geturui/geturui)](https://mcptry.com/servers/com.geturui/geturui) [![GetUrUI MCP connector](https://glama.ai/mcp/connectors/com.geturui/geturui/badges/score.svg)](https://glama.ai/mcp/connectors/com.geturui/geturui)
+
+GetUrUI runs a hosted MCP server, so Claude Code, Cursor, VS Code, Windsurf, Zed and other agents can plan a page, search the catalog and install components for you. Nothing to install: point your client at the URL. Free items work without a token.
+
+**Endpoint:** `https://geturui.com/api/mcp` (streamable HTTP). Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.geturui/geturui) as `com.geturui/geturui`.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http geturui https://geturui.com/api/mcp
+```
+
+**Cursor** (`.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "geturui": { "url": "https://geturui.com/api/mcp" }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "geturui": { "type": "http", "url": "https://geturui.com/api/mcp" }
+  }
+}
+```
+
+With a GetUrUI Pro token, add the header `Authorization: Bearer gurui_…` to unlock Pro sources.
+
+| Tool | What it does |
+| --- | --- |
+| `plan_ui` | Turns a brief ("pricing page with a seat calculator") into a section-by-section plan with the component to install for each, and says when nothing fits |
+| `search_components` | Plain-words search across components, blocks, AI pieces, charts and illustrations |
+| `get_component` | Props, usage, dependencies and source for one item |
+| `install_command` | The exact shadcn CLI command for an item |
+| `get_design_guide` | Design guides for landing, pricing, dashboard, settings, onboarding, auth, AI chat and store pages |
+| `list_recipes` / `get_recipe` | Tested full-page stacks with the page file that wires them |
+| `list_templates` | Full-site templates with live previews |
+| `list_collections` | What the catalog covers |
+
+You can browse the tools and their quality scores on [Glama](https://glama.ai/mcp/connectors/com.geturui/geturui) or [mcptry](https://mcptry.com/servers/com.geturui/geturui), and test the server there before adding it. More in [For coding agents](https://geturui.com/mcp). There's also an [llms.txt](https://geturui.com/llms.txt).
 
 ## What's inside
 

@@ -4,6 +4,8 @@ Animated React components, blocks, charts and AI-chat UI built with **Tailwind C
 
 **[Try the free date picker](https://geturui.com/#workbench) · [Follow the Next.js quick start](https://geturui.com/docs/installation)**
 
+[Download the runnable Next.js starter](https://github.com/nandanosql/geturui/releases/tag/date-range-starter-v1.0.0) to see the date picker filter a sample report. The archive includes the component, theme and lockfile.
+
 This repo contains the free, MIT-licensed source. In the live demo, open **Report period**, choose **Last 7 days**, and select **Apply**. You can use the same component in your app without a GetUrUI account.
 
 ## Install

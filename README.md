@@ -1,28 +1,28 @@
 # GetUrUI: free animated React components
 
-Animated React components, blocks, charts and AI-chat UI built with **Tailwind CSS v4** and **Motion**. Install any piece with one shadcn CLI command and own the source. Every item supports light and dark themes, keyboard use and reduced motion.
+Animated React components, blocks, charts and AI-chat UI built with **Tailwind CSS v4** and **Motion**. Try the components in your browser, then install editable source into your project.
 
-**Live previews, docs and copy-paste code: [geturui.com](https://geturui.com)**
+**[Try the free date picker](https://geturui.com/#workbench) · [Follow the Next.js quick start](https://geturui.com/docs/installation)**
 
-This repo is the free, MIT-licensed part of GetUrUI: 77 items and their variants.
+This repo contains the free, MIT-licensed source. In the live demo, open **Report period**, choose **Last 7 days**, and select **Apply**. You can use the same component in your app without a GetUrUI account.
 
 ## Install
 
-1. Add the theme tokens once:
+1. In a React 19 project with Tailwind CSS v4, run `npx shadcn@latest init` if it does not already have `components.json`. Add the theme tokens once:
 
    ```bash
-   npx shadcn@latest add https://geturui.com/r/theme.json
+   npx shadcn@latest add @geturui/theme
    ```
 
-   Then add `@import "./geturui.css";` after `@import "tailwindcss";` in your `globals.css`.
+   Then add `@import "./geturui.css";` at the end of your global stylesheet.
 
-2. Add any component:
+2. Install the free date picker:
 
    ```bash
-   npx shadcn@latest add https://geturui.com/r/tabs.json
+   npx shadcn@latest add @geturui/date-picker
    ```
 
-The CLI writes the source into `components/ui/`, `components/blocks/` and the other folders below. It's plain code you can edit.
+The CLI may ask to replace `components/ui/button.tsx` because the date picker uses the GetUrUI Button. If you already use a customized Button, review the diff before replacing it. The [quick start](https://geturui.com/docs/installation#first) has a runnable `app/page.tsx` example.
 
 You can also copy files straight from this repo. Each one needs `motion`, `lucide-react`, `clsx` and `tailwind-merge`, plus `lib/utils.ts` and `app/geturui.css`.
 
